@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Emprendedor - Pinolero</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-dashboard">
+    <div class="container flex-between">
+      <div class="logo">
+        <img src="/public/logo-pinolero.png" alt="Pinolero" height="40">
+        <span>Pinolero - Emprendedor</span>
+      </div>
+      <div class="nav-center">
+        <a href="#negocios" class="nav-link">Mis Negocios</a>
+        <a href="#reservas" class="nav-link">Reservas</a>
+        <a href="#ingresos" class="nav-link">Ingresos</a>
+        <a href="#reportes" class="nav-link">Reportes</a>
+      </div>
+      <div class="nav-right">
+        <button class="btn-icon" id="notification-btn">🔔 <span class="badge" id="notification-count">0</span></button>
+        <button class="btn-icon" id="profile-menu-btn">👤</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-user">
+        <div class="user-avatar">E</div>
+        <div class="user-info">
+          <h3 id="user-name">Emprendedor</h3>
+          <p id="user-email">empresa@ejemplo.com</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="inicio">
+          <span class="icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-section="negocios">
+          <span class="icon">🏢</span>
+          <span>Negocios</span>
+        </a>
+        <a href="#" class="nav-item" data-section="servicios">
+          <span class="icon">⚙️</span>
+          <span>Servicios</span>
+        </a>
+        <a href="#" class="nav-item" data-section="reservas">
+          <span class="icon">📅</span>
+          <span>Reservas</span>
+        </a>
+        <a href="#" class="nav-item" data-section="ingresos">
+          <span class="icon">💰</span>
+          <span>Ingresos</span>
+        </a>
+        <a href="#" class="nav-item" data-section="publicaciones">
+          <span class="icon">📝</span>
+          <span>Publicaciones</span>
+        </a>
+        <a href="#" class="nav-item" data-section="reportes">
+          <span class="icon">📈</span>
+          <span>Reportes</span>
+        </a>
+        <a href="#" class="nav-item" data-section="perfil">
+          <span class="icon">⚙️</span>
+          <span>Mi Cuenta</span>
+        </a>
+      </nav>
+
+      <button class="btn btn-logout" id="logout-btn">Cerrar Sesión</button>
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <!-- DASHBOARD -->
+      <section id="inicio" class="section active">
+        <div class="section-header">
+          <h1>Panel de Control</h1>
+          <p>Gestiona tus negocios, servicios, reservas e ingresos</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🏢</div>
+            <div class="stat-content">
+              <h3 id="stat-businesses">0</h3>
+              <p>Negocios Activos</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⚙️</div>
+            <div class="stat-content">
+              <h3 id="stat-services">0</h3>
+              <p>Servicios Publicados</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-content">
+              <h3 id="stat-bookings">0</h3>
+              <p>Reservas Este Mes</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-content">
+              <h3 id="stat-revenue">$0</h3>
+              <p>Ingresos del Mes</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 40px;">
+          <h2>Actividad Reciente</h2>
+        </div>
+        <div id="recent-activity" style="background: var(--bg-primary); border-radius: 12px; padding: 20px;">
+          <p style="text-align: center; color: var(--text-secondary);">Sin actividad reciente</p>
+        </div>
+      </section>
+
+      <!-- NEGOCIOS -->
+      <section id="negocios" class="section">
+        <div class="section-header">
+          <h1>Mis Negocios</h1>
+          <button class="btn btn-primary" id="new-business-btn" style="float: right;">+ Nuevo Negocio</button>
+        </div>
+        <div style="clear: both;"></div>
+
+        <div id="businesses-list" style="display: grid; gap: 15px;"></div>
+      </section>
+
+      <!-- SERVICIOS -->
+      <section id="servicios" class="section">
+        <div class="section-header">
+          <h1>Mis Servicios</h1>
+          <button class="btn btn-primary" id="new-service-btn" style="float: right;">+ Nuevo Servicio</button>
+        </div>
+        <div style="clear: both;"></div>
+
+        <div id="services-list" style="display: grid; gap: 15px;"></div>
+      </section>
+
+      <!-- RESERVAS -->
+      <section id="reservas" class="section">
+        <div class="section-header">
+          <h1>Gestión de Reservas</h1>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="reservas-pendientes">Pendientes</button>
+          <button class="tab-btn" data-tab="reservas-confirmadas">Confirmadas</button>
+          <button class="tab-btn" data-tab="reservas-completadas">Completadas</button>
+        </div>
+
+        <div id="reservas-pendientes" class="tab-content active">
+          <div id="pending-bookings"></div>
+        </div>
+        <div id="reservas-confirmadas" class="tab-content">
+          <div id="confirmed-bookings"></div>
+        </div>
+        <div id="reservas-completadas" class="tab-content">
+          <div id="completed-bookings"></div>
+        </div>
+      </section>
+
+      <!-- INGRESOS -->
+      <section id="ingresos" class="section">
+        <div class="section-header">
+          <h1>Ingresos y Pagos</h1>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-content">
+              <h3>$3,450</h3>
+              <p>Total Mes</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-content">
+              <h3>$2,200</h3>
+              <p>Pagados</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-content">
+              <h3>$1,250</h3>
+              <p>Pendientes</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 30px;">
+          <h2>Historial de Transacciones</h2>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+          <thead>
+            <tr style="background: var(--bg-secondary); border-bottom: 2px solid var(--border-color);">
+              <th style="padding: 12px; text-align: left;">Fecha</th>
+              <th style="padding: 12px; text-align: left;">Concepto</th>
+              <th style="padding: 12px; text-align: left;">Monto</th>
+              <th style="padding: 12px; text-align: left;">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-list">
+            <tr><td colspan="4" style="padding: 20px; text-align: center;">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- PUBLICACIONES -->
+      <section id="publicaciones" class="section">
+        <div class="section-header">
+          <h1>Publicaciones</h1>
+          <button class="btn btn-primary" id="new-post-btn" style="float: right;">+ Crear Publicación</button>
+        </div>
+        <div style="clear: both;"></div>
+
+        <div id="posts-list" style="display: grid; gap: 15px;"></div>
+      </section>
+
+      <!-- REPORTES -->
+      <section id="reportes" class="section">
+        <div class="section-header">
+          <h1>Reportes y Análisis</h1>
+        </div>
+
+        <div style="background: var(--bg-primary); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+          <h3>Resumen del Mes</h3>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px;">
+            <div><strong>Reservas:</strong> <span style="color: var(--color-primary);">12</span></div>
+            <div><strong>Cancelaciones:</strong> <span style="color: #f44336;">1</span></div>
+            <div><strong>Ingresos:</strong> <span style="color: var(--color-primary);">$3,450</span></div>
+            <div><strong>Tasa Ocupación:</strong> <span>85%</span></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 30px;">Exportar Datos</h3>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-secondary">📥 Descargar Excel</button>
+          <button class="btn btn-secondary">📄 Descargar PDF</button>
+          <button class="btn btn-secondary">📊 Ver Gráficos</button>
+        </div>
+      </section>
+
+      <!-- PERFIL -->
+      <section id="perfil" class="section">
+        <div class="section-header">
+          <h1>Mi Cuenta</h1>
+        </div>
+
+        <form id="profile-form" class="form">
+          <h3>Información Personal</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" id="profile-name" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="profile-email" class="form-input" required>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 30px;">Información de Contacto</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" id="profile-phone" class="form-input">
+            </div>
+            <div class="form-group">
+              <label>Sitio Web</label>
+              <input type="url" id="profile-website" class="form-input">
+            </div>
+          </div>
+
+          <h3 style="margin-top: 30px;">Información Fiscal</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>RUC / Cédula</label>
+              <input type="text" id="profile-ruc" class="form-input">
+            </div>
+            <div class="form-group">
+              <label>Nombre Legal del Negocio</label>
+              <input type="text" id="profile-legal-name" class="form-input">
+            </div>
+          </div>
+
+          <h3 style="margin-top: 30px;">Información Bancaria</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Banco</label>
+              <input type="text" id="profile-bank" class="form-input">
+            </div>
+            <div class="form-group">
+              <label>Número de Cuenta</label>
+              <input type="text" id="profile-account" class="form-input">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- PROFILE MENU -->
+  <div class="profile-menu" id="profile-menu" style="display: none;">
+    <a href="#perfil" class="profile-menu-item">Mi Cuenta</a>
+    <a href="#" class="profile-menu-item">Configuración</a>
+    <a href="#" class="profile-menu-item">Ayuda</a>
+    <hr>
+    <a href="#" class="profile-menu-item logout" id="profile-logout">Cerrar Sesión</a>
+  </div>
+
+  <!-- MODALS -->
+  <div id="business-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: white; border-radius: 12px; padding: 30px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto;">
+      <h2 style="margin-top: 0;">Crear Negocio</h2>
+      <form id="business-form" class="form">
+        <div class="form-group">
+          <label>Nombre del Negocio</label>
+          <input type="text" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea class="form-textarea" rows="4" required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tipo de Negocio</label>
+            <select class="form-input">
+              <option>Alojamiento</option>
+              <option>Restaurante</option>
+              <option>Tour</option>
+              <option>Artesanía</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ubicación</label>
+            <input type="text" class="form-input" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <button type="submit" class="btn btn-primary">Crear</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('business-modal')">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/utils/auth.js"></script>
+  <script src="/utils/api-client.js"></script>
+  <script src="/js/emprendedor-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Guía - Pinolero</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <!-- NAVBAR DASHBOARD -->
+  <nav class="navbar navbar-dashboard">
+    <div class="container flex-between">
+      <div class="logo">
+        <img src="/public/logo-pinolero.png" alt="Pinolero" height="40">
+        <span>Pinolero - Guía</span>
+      </div>
+      <div class="nav-center">
+        <a href="#mi-perfil" class="nav-link">Mi Perfil</a>
+        <a href="#tours" class="nav-link">Mis Tours</a>
+        <a href="#reservas" class="nav-link">Reservas</a>
+        <a href="#ingresos" class="nav-link">Ingresos</a>
+      </div>
+      <div class="nav-right">
+        <button class="btn-icon" id="notification-btn" title="Notificaciones">
+          <span class="badge" id="notification-count">0</span>
+          🔔
+        </button>
+        <button class="btn-icon" id="profile-menu-btn">👤</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-content">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-user">
+        <div class="user-avatar">G</div>
+        <div class="user-info">
+          <h3 id="user-name">Guía Turístico</h3>
+          <p id="user-email">guia@ejemplo.com</p>
+          <p style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">⭐ 4.8 (125 reseñas)</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="inicio">
+          <span class="icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-section="tours">
+          <span class="icon">🗺️</span>
+          <span>Mis Tours</span>
+        </a>
+        <a href="#" class="nav-item" data-section="reservas">
+          <span class="icon">📅</span>
+          <span>Reservas</span>
+        </a>
+        <a href="#" class="nav-item" data-section="disponibilidad">
+          <span class="icon">🕒</span>
+          <span>Disponibilidad</span>
+        </a>
+        <a href="#" class="nav-item" data-section="ingresos">
+          <span class="icon">💰</span>
+          <span>Ingresos</span>
+        </a>
+        <a href="#" class="nav-item" data-section="comentarios">
+          <span class="icon">⭐</span>
+          <span>Comentarios</span>
+        </a>
+        <a href="#" class="nav-item" data-section="perfil">
+          <span class="icon">⚙️</span>
+          <span>Mi Perfil</span>
+        </a>
+      </nav>
+
+      <button class="btn btn-logout" id="logout-btn">Cerrar Sesión</button>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <div class="content">
+      <!-- INICIO/DASHBOARD -->
+      <section id="inicio" class="section active">
+        <div class="section-header">
+          <h1>Panel de Control</h1>
+          <p>Gestiona tus tours, disponibilidad y ganancias</p>
+        </div>
+
+        <!-- ESTADÍSTICAS -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🗺️</div>
+            <div class="stat-content">
+              <h3 id="stat-tours">3</h3>
+              <p>Tours Activos</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-content">
+              <h3 id="stat-reservas">12</h3>
+              <p>Reservas Este Mes</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-content">
+              <h3 id="stat-ingresos">$1,850</h3>
+              <p>Ingresos Pendientes</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-content">
+              <h3 id="stat-rating">4.8</h3>
+              <p>Calificación Promedio</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRÓXIMOS TOURS -->
+        <div class="section-header" style="margin-top: 40px;">
+          <h2>Próximos Tours Confirmados</h2>
+        </div>
+        <div class="bookings-list" id="upcoming-tours">
+          <div class="empty-state">
+            <p>No tienes tours próximos</p>
+            <a href="#tours" class="btn btn-primary">Crear Nuevo Tour</a>
+          </div>
+        </div>
+
+        <!-- ÚLTIMAS RESEÑAS -->
+        <div class="section-header" style="margin-top: 40px;">
+          <h2>Últimas Reseñas</h2>
+        </div>
+        <div id="recent-reviews" style="display: flex; flex-direction: column; gap: 15px;">
+          <!-- Se cargará dinámicamente -->
+        </div>
+      </section>
+
+      <!-- MIS TOURS -->
+      <section id="tours" class="section">
+        <div class="section-header">
+          <h1>Mis Tours</h1>
+          <button class="btn btn-primary" id="new-tour-btn" style="float: right;">+ Crear Tour</button>
+        </div>
+        <div style="clear: both;"></div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tours-activos">Activos</button>
+          <button class="tab-btn" data-tab="tours-draft">Borrador</button>
+          <button class="tab-btn" data-tab="tours-pausados">Pausados</button>
+        </div>
+
+        <div id="tours-activos" class="tab-content active">
+          <div id="active-tours-list"></div>
+        </div>
+        <div id="tours-draft" class="tab-content">
+          <div id="draft-tours-list"></div>
+        </div>
+        <div id="tours-pausados" class="tab-content">
+          <div id="paused-tours-list"></div>
+        </div>
+      </section>
+
+      <!-- RESERVAS -->
+      <section id="reservas" class="section">
+        <div class="section-header">
+          <h1>Gestión de Reservas</h1>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="reservas-pendientes">Pendientes</button>
+          <button class="tab-btn" data-tab="reservas-confirmadas">Confirmadas</button>
+          <button class="tab-btn" data-tab="reservas-completadas">Completadas</button>
+        </div>
+
+        <div id="reservas-pendientes" class="tab-content active">
+          <div id="pending-bookings"></div>
+        </div>
+        <div id="reservas-confirmadas" class="tab-content">
+          <div id="confirmed-bookings"></div>
+        </div>
+        <div id="reservas-completadas" class="tab-content">
+          <div id="completed-bookings"></div>
+        </div>
+      </section>
+
+      <!-- DISPONIBILIDAD -->
+      <section id="disponibilidad" class="section">
+        <div class="section-header">
+          <h1>Gestionar Disponibilidad</h1>
+          <p>Establece tus horarios y fechas disponibles</p>
+        </div>
+
+        <form id="availability-form" class="form">
+          <h3>Horarios de Trabajo</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Día de la Semana</label>
+              <select class="form-input">
+                <option>Lunes</option>
+                <option>Martes</option>
+                <option>Miércoles</option>
+                <option>Jueves</option>
+                <option>Viernes</option>
+                <option>Sábado</option>
+                <option>Domingo</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Hora Inicio</label>
+              <input type="time" class="form-input">
+            </div>
+            <div class="form-group">
+              <label>Hora Fin</label>
+              <input type="time" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label><input type="checkbox"> Disponible este día</label>
+          </div>
+
+          <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border-color);">
+
+          <h3>Fechas No Disponibles</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Fecha Inicio</label>
+              <input type="date" class="form-input">
+            </div>
+            <div class="form-group">
+              <label>Fecha Fin</label>
+              <input type="date" class="form-input">
+            </div>
+            <div class="form-group">
+              <label>Razón</label>
+              <input type="text" class="form-input" placeholder="Ej: Vacaciones">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Guardar Disponibilidad</button>
+        </form>
+      </section>
+
+      <!-- INGRESOS -->
+      <section id="ingresos" class="section">
+        <div class="section-header">
+          <h1>Mis Ingresos</h1>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-content">
+              <h3>$2,450</h3>
+              <p>Este Mes</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-content">
+              <h3>$1,200</h3>
+              <p>Pagados</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-content">
+              <h3>$1,250</h3>
+              <p>Pendientes</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 30px;">
+          <h2>Historial de Transacciones</h2>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+          <thead>
+            <tr style="background: var(--bg-secondary); border-bottom: 2px solid var(--border-color);">
+              <th style="padding: 12px; text-align: left;">Fecha</th>
+              <th style="padding: 12px; text-align: left;">Tour</th>
+              <th style="padding: 12px; text-align: left;">Monto</th>
+              <th style="padding: 12px; text-align: left;">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-table">
+            <tr>
+              <td colspan="4" style="padding: 20px; text-align: center; color: var(--text-secondary);">
+                Cargando transacciones...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- COMENTARIOS -->
+      <section id="comentarios" class="section">
+        <div class="section-header">
+          <h1>Reseñas y Comentarios</h1>
+        </div>
+
+        <div id="reviews-container"></div>
+      </section>
+
+      <!-- PERFIL -->
+      <section id="perfil" class="section">
+        <div class="section-header">
+          <h1>Mi Perfil Profesional</h1>
+        </div>
+
+        <form id="profile-form" class="form">
+          <div class="form-group">
+            <label>Nombre Completo</label>
+            <input type="text" id="profile-name" class="form-input" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="profile-email" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" id="profile-phone" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Idiomas que Hablas</label>
+            <div class="checkboxes">
+              <label><input type="checkbox" value="español"> Español</label>
+              <label><input type="checkbox" value="ingles"> Inglés</label>
+              <label><input type="checkbox" value="frances"> Francés</label>
+              <label><input type="checkbox" value="aleman"> Alemán</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Especialidades</label>
+            <div class="checkboxes">
+              <label><input type="checkbox" value="aventura"> Aventura</label>
+              <label><input type="checkbox" value="cultural"> Cultural</label>
+              <label><input type="checkbox" value="naturaleza"> Naturaleza</label>
+              <label><input type="checkbox" value="gastronomia"> Gastronomía</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Años de Experiencia</label>
+            <select id="profile-experience" class="form-input">
+              <option value="">Seleccionar</option>
+              <option value="0-2">0-2 años</option>
+              <option value="2-5">2-5 años</option>
+              <option value="5-10">5-10 años</option>
+              <option value="10+">Más de 10 años</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Descripción Personal / Bio</label>
+            <textarea id="profile-bio" class="form-textarea" rows="4" placeholder="Cuéntale a los viajeros sobre ti y tus experiencias..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- PROFILE DROPDOWN MENU -->
+  <div class="profile-menu" id="profile-menu" style="display: none;">
+    <a href="#perfil" class="profile-menu-item">Mi Perfil</a>
+    <a href="#" class="profile-menu-item">Configuración</a>
+    <a href="#" class="profile-menu-item">Ayuda</a>
+    <hr>
+    <a href="#" class="profile-menu-item logout" id="profile-logout">Cerrar Sesión</a>
+  </div>
+
+  <!-- MODAL CREAR TOUR -->
+  <div id="tour-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: white; border-radius: 12px; padding: 30px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto;">
+      <h2 style="margin-top: 0;">Crear Nuevo Tour</h2>
+      <form id="new-tour-form" class="form">
+        <div class="form-group">
+          <label>Nombre del Tour</label>
+          <input type="text" class="form-input" required placeholder="Ej: Tour a Granada Colonial">
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea class="form-textarea" rows="4" required placeholder="Describe el tour..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Precio (USD)</label>
+            <input type="number" class="form-input" required min="0" step="0.01">
+          </div>
+          <div class="form-group">
+            <label>Duración (horas)</label>
+            <input type="number" class="form-input" required min="0.5" step="0.5">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Máximo de Personas</label>
+          <input type="number" class="form-input" required min="1">
+        </div>
+        <div class="form-row">
+          <button type="submit" class="btn btn-primary">Crear Tour</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/utils/auth.js"></script>
+  <script src="/utils/api-client.js"></script>
+  <script src="/js/guia-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Dashboard - Pinolero Turista</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <!-- NAVBAR DASHBOARD -->
+  <nav class="navbar navbar-dashboard">
+    <div class="container flex-between">
+      <div class="logo">
+        <img src="/public/logo-pinolero.png" alt="Pinolero" height="40">
+        <span>Pinolero</span>
+      </div>
+      <div class="nav-center">
+        <a href="#explorar" class="nav-link">Explorar</a>
+        <a href="#reservas" class="nav-link">Mis Reservas</a>
+        <a href="#favoritos" class="nav-link">Favoritos</a>
+        <a href="#mensajes" class="nav-link">Mensajes</a>
+      </div>
+      <div class="nav-right">
+        <button class="btn-icon" id="notification-btn" title="Notificaciones">
+          <span class="badge" id="notification-count">0</span>
+          🔔
+        </button>
+        <button class="btn-icon" id="profile-menu-btn">👤</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-content">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-user">
+        <div class="user-avatar">T</div>
+        <div class="user-info">
+          <h3 id="user-name">Turista</h3>
+          <p id="user-email">correo@ejemplo.com</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="inicio">
+          <span class="icon">🏠</span>
+          <span>Inicio</span>
+        </a>
+        <a href="#" class="nav-item" data-section="explorar">
+          <span class="icon">🗺️</span>
+          <span>Explorar</span>
+        </a>
+        <a href="#" class="nav-item" data-section="reservas">
+          <span class="icon">📅</span>
+          <span>Mis Reservas</span>
+        </a>
+        <a href="#" class="nav-item" data-section="favoritos">
+          <span class="icon">❤️</span>
+          <span>Favoritos</span>
+        </a>
+        <a href="#" class="nav-item" data-section="mensajes">
+          <span class="icon">💬</span>
+          <span>Mensajes</span>
+        </a>
+        <a href="#" class="nav-item" data-section="perfil">
+          <span class="icon">⚙️</span>
+          <span>Mi Perfil</span>
+        </a>
+      </nav>
+
+      <button class="btn btn-logout" id="logout-btn">Cerrar Sesión</button>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <div class="content">
+      <!-- INICIO -->
+      <section id="inicio" class="section active">
+        <div class="section-header">
+          <h1>Bienvenido a tu Dashboard</h1>
+          <p>Explora destinos, haz reservas y vive experiencias únicas en Nicaragua</p>
+        </div>
+
+        <!-- ESTADÍSTICAS RÁPIDAS -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-content">
+              <h3 id="stat-reservas">0</h3>
+              <p>Reservas Activas</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">❤️</div>
+            <div class="stat-content">
+              <h3 id="stat-favoritos">0</h3>
+              <p>Favoritos Guardados</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-content">
+              <h3 id="stat-puntuacion">0</h3>
+              <p>Calificación</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💬</div>
+            <div class="stat-content">
+              <h3 id="stat-mensajes">0</h3>
+              <p>Mensajes Nuevos</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESTINOS RECOMENDADOS -->
+        <div class="section-header" style="margin-top: 40px;">
+          <h2>Destinos Recomendados para Ti</h2>
+        </div>
+        <div class="destinations-grid" id="recommended-destinations">
+          <div class="loading">Cargando destinos...</div>
+        </div>
+
+        <!-- PRÓXIMAS RESERVAS -->
+        <div class="section-header" style="margin-top: 40px;">
+          <h2>Tus Próximas Experiencias</h2>
+        </div>
+        <div class="bookings-list" id="upcoming-bookings">
+          <div class="empty-state">
+            <p>No tienes reservas próximas</p>
+            <a href="#explorar" class="btn btn-primary">Buscar Experiencias</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPLORAR -->
+      <section id="explorar" class="section">
+        <div class="section-header">
+          <h1>Explorar Destinos</h1>
+          <p>Descubre los mejores lugares y servicios en Nicaragua</p>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filters-panel">
+          <input type="text" id="search-input" class="search-input" placeholder="Buscar destino o servicio...">
+          
+          <div class="filters-row">
+            <select id="filter-department" class="filter-select">
+              <option value="">Todos los Departamentos</option>
+              <option value="managua">Managua</option>
+              <option value="granada">Granada</option>
+              <option value="san-juan">San Juan del Sur</option>
+              <option value="corn-islands">Islas del Maíz</option>
+            </select>
+
+            <select id="filter-category" class="filter-select">
+              <option value="">Todas las Categorías</option>
+              <option value="alojamiento">Alojamiento</option>
+              <option value="tours">Tours y Actividades</option>
+              <option value="restaurante">Restaurante</option>
+              <option value="aventura">Aventura</option>
+              <option value="cultural">Cultural</option>
+            </select>
+
+            <select id="filter-price" class="filter-select">
+              <option value="">Rango de Precio</option>
+              <option value="0-50">$0 - $50</option>
+              <option value="50-100">$50 - $100</option>
+              <option value="100-200">$100 - $200</option>
+              <option value="200+">$200+</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- RESULTADOS -->
+        <div class="destinations-grid" id="search-results">
+          <div class="loading">Cargando destinos...</div>
+        </div>
+      </section>
+
+      <!-- RESERVAS -->
+      <section id="reservas" class="section">
+        <div class="section-header">
+          <h1>Mis Reservas</h1>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="activas">Activas</button>
+          <button class="tab-btn" data-tab="historial">Historial</button>
+          <button class="tab-btn" data-tab="canceladas">Canceladas</button>
+        </div>
+
+        <div id="activas" class="tab-content active">
+          <div class="bookings-list" id="active-bookings">
+            <div class="empty-state">
+              <p>No tienes reservas activas</p>
+              <a href="#explorar" class="btn btn-primary">Hacer Reserva</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="historial" class="tab-content">
+          <div class="bookings-list" id="history-bookings">
+            <div class="empty-state">
+              <p>No tienes historial de reservas</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="canceladas" class="tab-content">
+          <div class="bookings-list" id="cancelled-bookings">
+            <div class="empty-state">
+              <p>No tienes reservas canceladas</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAVORITOS -->
+      <section id="favoritos" class="section">
+        <div class="section-header">
+          <h1>Mis Favoritos</h1>
+          <p>Tus destinos y servicios favoritos guardados</p>
+        </div>
+
+        <div class="destinations-grid" id="favorites-list">
+          <div class="empty-state">
+            <p>No tienes favoritos guardados</p>
+            <a href="#explorar" class="btn btn-primary">Explorar Destinos</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENSAJES -->
+      <section id="mensajes" class="section">
+        <div class="section-header">
+          <h1>Mis Mensajes</h1>
+        </div>
+
+        <div class="messages-container">
+          <div class="messages-list" id="messages-list">
+            <div class="empty-state">
+              <p>No tienes mensajes</p>
+            </div>
+          </div>
+
+          <div class="message-detail" id="message-detail" style="display: none;">
+            <div class="message-header">
+              <button class="btn-back" id="back-to-list">← Volver</button>
+              <h3 id="message-title">Conversación</h3>
+            </div>
+            <div class="messages-thread" id="messages-thread"></div>
+            <div class="message-input">
+              <textarea id="reply-input" placeholder="Escribir mensaje..."></textarea>
+              <button class="btn btn-primary" id="send-reply-btn">Enviar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERFIL -->
+      <section id="perfil" class="section">
+        <div class="section-header">
+          <h1>Mi Perfil</h1>
+        </div>
+
+        <form id="profile-form" class="form">
+          <div class="form-group">
+            <label>Nombre Completo</label>
+            <input type="text" id="profile-name" class="form-input" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="profile-email" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" id="profile-phone" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>País</label>
+              <input type="text" id="profile-country" class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label>Intereses Turísticos</label>
+              <div class="checkboxes">
+                <label><input type="checkbox" value="aventura"> Aventura</label>
+                <label><input type="checkbox" value="cultural"> Cultural</label>
+                <label><input type="checkbox" value="playa"> Playa</label>
+                <label><input type="checkbox" value="naturaleza"> Naturaleza</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Descripción Personal</label>
+            <textarea id="profile-bio" class="form-textarea" rows="4"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- PROFILE DROPDOWN MENU -->
+  <div class="profile-menu" id="profile-menu" style="display: none;">
+    <a href="#perfil" class="profile-menu-item">Mi Perfil</a>
+    <a href="#" class="profile-menu-item">Configuración</a>
+    <a href="#" class="profile-menu-item">Ayuda</a>
+    <hr>
+    <a href="#" class="profile-menu-item logout" id="profile-logout">Cerrar Sesión</a>
+  </div>
+
+  <script src="/utils/auth.js"></script>
+  <script src="/utils/api-client.js"></script>
+  <script src="/js/turista-dashboard.js"></script>
+</body>
+</html>

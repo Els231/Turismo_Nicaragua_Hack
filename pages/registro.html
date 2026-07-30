@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - Pinolero</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <!-- Logo y header -->
+    <div class="auth-header">
+      <a href="/index.html" class="logo">
+        <img src="/public/logo-pinolero.png" alt="Pinolero" height="40">
+        <span>Pinolero</span>
+      </a>
+    </div>
+
+    <div class="auth-card">
+      <h1>Crear Cuenta</h1>
+      <p class="subtitle">Elige tu rol para comenzar</p>
+
+      <!-- Selector de roles -->
+      <div class="role-selector" id="roleSelector">
+        <label class="role-option">
+          <input type="radio" name="role" value="turista" checked>
+          <span class="role-label">
+            <strong>👨‍🌾 Viajero</strong>
+            <small>Explora y reserva experiencias</small>
+          </span>
+        </label>
+
+        <label class="role-option">
+          <input type="radio" name="role" value="guia">
+          <span class="role-label">
+            <strong>🗺️ Guía Turístico</strong>
+            <small>Comparte tu expertise local</small>
+          </span>
+        </label>
+
+        <label class="role-option">
+          <input type="radio" name="role" value="emprendedor">
+          <span class="role-label">
+            <strong>💼 Emprendedor</strong>
+            <small>Promociona tu negocio</small>
+          </span>
+        </label>
+      </div>
+
+      <!-- Formulario de registro -->
+      <form id="registerForm" class="auth-form">
+        <!-- Campos básicos (todos los roles) -->
+        <div id="basicFields">
+          <div class="form-group">
+            <label for="name">Nombre Completo</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              placeholder="Juan Pérez"
+              required
+            >
+            <small class="error" id="nameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo Electrónico</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              placeholder="tu@correo.com"
+              required
+            >
+            <small class="error" id="emailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Teléfono</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              name="phone" 
+              placeholder="+505 XXXX XXXX"
+            >
+            <small class="error" id="phoneError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Contraseña</label>
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
+              placeholder="••••••••"
+              required
+            >
+            <small class="error" id="passwordError"></small>
+            <small class="hint">Mínimo 8 caracteres</small>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirmar Contraseña</label>
+            <input 
+              type="password" 
+              id="confirmPassword" 
+              name="confirmPassword" 
+              placeholder="••••••••"
+              required
+            >
+            <small class="error" id="confirmPasswordError"></small>
+          </div>
+        </div>
+
+        <!-- Campos específicos por rol -->
+        <div id="roleSpecificFields">
+          <!-- TURISTA -->
+          <div id="turistaFields" class="role-fields">
+            <div class="form-group">
+              <label for="country">País</label>
+              <input 
+                type="text" 
+                id="country" 
+                name="country" 
+                placeholder="Tu país de origen"
+              >
+            </div>
+            <div class="form-group">
+              <label for="interests">Intereses Turísticos</label>
+              <input 
+                type="text" 
+                id="interests" 
+                name="interests" 
+                placeholder="Ej: aventura, naturaleza, cultura"
+              >
+            </div>
+          </div>
+
+          <!-- GUÍA -->
+          <div id="guiaFields" class="role-fields" style="display: none;">
+            <div class="form-group">
+              <label for="guiaLanguages">Idiomas (separados por coma)</label>
+              <input 
+                type="text" 
+                id="guiaLanguages" 
+                name="guiaLanguages" 
+                placeholder="Español, Inglés, Francés"
+                required
+              >
+            </div>
+            <div class="form-group">
+              <label for="guiaExperience">Años de Experiencia</label>
+              <input 
+                type="number" 
+                id="guiaExperience" 
+                name="guiaExperience" 
+                min="0"
+                placeholder="5"
+                required
+              >
+            </div>
+            <div class="form-group">
+              <label for="guiaSpecialties">Especialidades</label>
+              <input 
+                type="text" 
+                id="guiaSpecialties" 
+                name="guiaSpecialties" 
+                placeholder="Ej: senderismo, fotografía, historia"
+                required
+              >
+            </div>
+          </div>
+
+          <!-- EMPRENDEDOR -->
+          <div id="emprendedorFields" class="role-fields" style="display: none;">
+            <div class="form-group">
+              <label for="businessName">Nombre del Negocio</label>
+              <input 
+                type="text" 
+                id="businessName" 
+                name="businessName" 
+                placeholder="Mi Ecolodge"
+                required
+              >
+            </div>
+            <div class="form-group">
+              <label for="businessType">Tipo de Negocio</label>
+              <select id="businessType" name="businessType" required>
+                <option value="">Selecciona un tipo</option>
+                <option value="hospedaje">Hospedaje</option>
+                <option value="gastronomia">Gastronomía</option>
+                <option value="transporte">Transporte</option>
+                <option value="artesanias">Artesanías</option>
+                <option value="otros">Otros</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="businessLocation">Ubicación del Negocio</label>
+              <input 
+                type="text" 
+                id="businessLocation" 
+                name="businessLocation" 
+                placeholder="Municipio, Departamento"
+                required
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Términos y condiciones -->
+        <div class="form-group checkbox">
+          <label>
+            <input type="checkbox" name="terms" id="terms" required>
+            Acepto los <a href="/pages/terminos.html" target="_blank">términos y condiciones</a> y la <a href="/pages/privacidad.html" target="_blank">política de privacidad</a>
+          </label>
+          <small class="error" id="termsError"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          <span>Crear Cuenta</span>
+          <span class="spinner" id="spinner" style="display: none;"></span>
+        </button>
+      </form>
+
+      <!-- Enlaces auxiliares -->
+      <div class="auth-links" style="justify-content: center; gap: var(--spacing-lg);">
+        <span>¿Ya tienes cuenta?</span>
+        <a href="/pages/login.html">Inicia sesión</a>
+      </div>
+
+      <!-- Alertas -->
+      <div id="alert"></div>
+    </div>
+
+    <!-- Footer mínimo -->
+    <footer class="auth-footer">
+      <p>&copy; 2024 Pinolero. Todos los derechos reservados.</p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/utils/auth.js"></script>
+  <script src="/utils/api-client.js"></script>
+  <script src="/js/registro.js"></script>
+</body>
+</html>

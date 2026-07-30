@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Administrador - Pinolero</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <style>
+    .admin-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+    .alert-badge { display: inline-block; background: #ff9800; color: white; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-dashboard">
+    <div class="container flex-between">
+      <div class="logo">
+        <img src="/public/logo-pinolero.png" alt="Pinolero" height="40">
+        <span>Pinolero - Administrador</span>
+      </div>
+      <div class="nav-center">
+        <a href="#usuarios" class="nav-link">Usuarios</a>
+        <a href="#negocios" class="nav-link">Negocios</a>
+        <a href="#reportes" class="nav-link">Reportes</a>
+      </div>
+      <div class="nav-right">
+        <button class="btn-icon" id="notification-btn">🔔 <span class="badge" id="notification-count">3</span></button>
+        <button class="btn-icon" id="profile-menu-btn">👤</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-user">
+        <div class="user-avatar" style="background: #f44336;">A</div>
+        <div class="user-info">
+          <h3 id="user-name">Administrador</h3>
+          <p id="user-email">admin@pinolero.com</p>
+          <p style="font-size: 11px; color: #f44336; margin-top: 4px;">⚠️ ACCESO TOTAL</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="inicio">
+          <span class="icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-section="usuarios">
+          <span class="icon">👥</span>
+          <span>Usuarios</span>
+        </a>
+        <a href="#" class="nav-item" data-section="negocios">
+          <span class="icon">🏢</span>
+          <span>Negocios</span>
+        </a>
+        <a href="#" class="nav-item" data-section="territorio">
+          <span class="icon">🗺️</span>
+          <span>Territorio</span>
+        </a>
+        <a href="#" class="nav-item" data-section="reservas">
+          <span class="icon">📅</span>
+          <span>Reservas</span>
+        </a>
+        <a href="#" class="nav-item" data-section="pagos">
+          <span class="icon">💳</span>
+          <span>Pagos</span>
+        </a>
+        <a href="#" class="nav-item" data-section="moderacion">
+          <span class="icon">⚖️</span>
+          <span>Moderación</span>
+        </a>
+        <a href="#" class="nav-item" data-section="reportes">
+          <span class="icon">📈</span>
+          <span>Reportes</span>
+        </a>
+        <a href="#" class="nav-item" data-section="auditoria">
+          <span class="icon">🔐</span>
+          <span>Auditoría</span>
+        </a>
+      </nav>
+
+      <button class="btn btn-logout" id="logout-btn">Cerrar Sesión</button>
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <!-- DASHBOARD -->
+      <section id="inicio" class="section active">
+        <div class="section-header">
+          <h1>Panel de Control Administrativo</h1>
+          <p>Gestión completa de la plataforma Pinolero</p>
+        </div>
+
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+              <h3 id="stat-users">1,245</h3>
+              <p>Usuarios Totales</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏢</div>
+            <div class="stat-content">
+              <h3 id="stat-businesses">87</h3>
+              <p>Negocios Activos</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-content">
+              <h3 id="stat-bookings">3,250</h3>
+              <p>Reservas Totales</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-content">
+              <h3 id="stat-revenue">$48,750</h3>
+              <p>Ingresos Totales</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 40px;">
+          <h2>Alertas del Sistema</h2>
+        </div>
+        <div id="system-alerts" style="display: grid; gap: 12px;">
+          <div style="background: #ffebee; border-left: 4px solid #f44336; padding: 15px; border-radius: 4px;">
+            <strong style="color: #f44336;">⚠️ 5</strong> negocios pendientes de aprobación
+          </div>
+          <div style="background: #fff3e0; border-left: 4px solid #ff9800; padding: 15px; border-radius: 4px;">
+            <strong style="color: #ff9800;">⚠️ 3</strong> comentarios flagueados como inapropiados
+          </div>
+          <div style="background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; border-radius: 4px;">
+            <strong style="color: #4caf50;">✓</strong> Sistema operativo - Sin problemas reportados
+          </div>
+        </div>
+      </section>
+
+      <!-- USUARIOS -->
+      <section id="usuarios" class="section">
+        <div class="section-header">
+          <h1>Gestión de Usuarios</h1>
+          <button class="btn btn-primary" id="new-user-btn" style="float: right;">+ Crear Usuario</button>
+        </div>
+        <div style="clear: both;"></div>
+
+        <div style="background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; margin-bottom: 20px;">
+          <input type="text" placeholder="Buscar usuario..." style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px;">
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background: var(--bg-secondary); border-bottom: 2px solid var(--border-color);">
+              <th style="padding: 12px; text-align: left;">Usuario</th>
+              <th style="padding: 12px; text-align: left;">Email</th>
+              <th style="padding: 12px; text-align: left;">Rol</th>
+              <th style="padding: 12px; text-align: left;">Estado</th>
+              <th style="padding: 12px; text-align: center;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="users-table">
+            <tr><td colspan="5" style="padding: 20px; text-align: center;">Cargando usuarios...</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- NEGOCIOS -->
+      <section id="negocios" class="section">
+        <div class="section-header">
+          <h1>Validación de Negocios</h1>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="negocios-pendientes">Pendientes <span class="alert-badge">5</span></button>
+          <button class="tab-btn" data-tab="negocios-aprobados">Aprobados</button>
+          <button class="tab-btn" data-tab="negocios-rechazados">Rechazados</button>
+        </div>
+
+        <div id="negocios-pendientes" class="tab-content active"></div>
+        <div id="negocios-aprobados" class="tab-content"></div>
+        <div id="negocios-rechazados" class="tab-content"></div>
+      </section>
+
+      <!-- TERRITORIO -->
+      <section id="territorio" class="section">
+        <div class="section-header">
+          <h1>Gestión de Territorio</h1>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="territorio-paises">Países</button>
+          <button class="tab-btn" data-tab="territorio-departamentos">Departamentos</button>
+          <button class="tab-btn" data-tab="territorio-municipios">Municipios</button>
+          <button class="tab-btn" data-tab="territorio-comunidades">Comunidades</button>
+        </div>
+
+        <div id="territorio-paises" class="tab-content active">
+          <div style="background: var(--bg-primary); border-radius: 12px; padding: 15px;">
+            <p>Nicaragua • Costa Rica • Honduras • El Salvador</p>
+          </div>
+        </div>
+
+        <div id="territorio-departamentos" class="tab-content"></div>
+        <div id="territorio-municipios" class="tab-content"></div>
+        <div id="territorio-comunidades" class="tab-content"></div>
+      </section>
+
+      <!-- RESERVAS -->
+      <section id="reservas" class="section">
+        <div class="section-header">
+          <h1>Gestión Global de Reservas</h1>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="reservas-todas">Todas</button>
+          <button class="tab-btn" data-tab="reservas-problematicas">Problemáticas</button>
+        </div>
+
+        <div id="reservas-todas" class="tab-content active">
+          <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+            <thead>
+              <tr style="background: var(--bg-secondary); border-bottom: 2px solid var(--border-color);">
+                <th style="padding: 12px; text-align: left;">ID</th>
+                <th style="padding: 12px; text-align: left;">Cliente</th>
+                <th style="padding: 12px; text-align: left;">Negocio</th>
+                <th style="padding: 12px; text-align: left;">Fecha</th>
+                <th style="padding: 12px; text-align: left;">Monto</th>
+                <th style="padding: 12px; text-align: left;">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-table">
+              <tr><td colspan="6" style="padding: 20px; text-align: center;">Cargando reservas...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="reservas-problematicas" class="tab-content"></div>
+      </section>
+
+      <!-- PAGOS -->
+      <section id="pagos" class="section">
+        <div class="section-header">
+          <h1>Gestión de Pagos</h1>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px;">
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-content">
+              <h3>$48,750</h3>
+              <p>Volumen Total</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-content">
+              <h3>$42,300</h3>
+              <p>Procesados</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-content">
+              <h3>$6,450</h3>
+              <p>Pendientes</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>Transacciones Recientes</h3>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+          <thead>
+            <tr style="background: var(--bg-secondary); border-bottom: 2px solid var(--border-color);">
+              <th style="padding: 12px; text-align: left;">Fecha</th>
+              <th style="padding: 12px; text-align: left;">Referencia</th>
+              <th style="padding: 12px; text-align: left;">Monto</th>
+              <th style="padding: 12px; text-align: left;">Estado</th>
+              <th style="padding: 12px; text-align: left;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="payments-table">
+            <tr><td colspan="5" style="padding: 20px; text-align: center;">Cargando transacciones...</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- MODERACIÓN -->
+      <section id="moderacion" class="section">
+        <div class="section-header">
+          <h1>Centro de Moderación</h1>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="comentarios">Comentarios <span class="alert-badge">3</span></button>
+          <button class="tab-btn" data-tab="denuncias">Denuncias</button>
+          <button class="tab-btn" data-tab="contenido">Contenido</button>
+        </div>
+
+        <div id="comentarios" class="tab-content active">
+          <div id="comments-list"></div>
+        </div>
+        <div id="denuncias" class="tab-content"></div>
+        <div id="contenido" class="tab-content"></div>
+      </section>
+
+      <!-- REPORTES -->
+      <section id="reportes" class="section">
+        <div class="section-header">
+          <h1>Reportes y Análisis</h1>
+        </div>
+
+        <div style="background: var(--bg-primary); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+          <h3>Resumen del Mes</h3>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px;">
+            <div><strong>Nuevos Usuarios:</strong> <span style="color: var(--color-primary); font-weight: 600;">125</span></div>
+            <div><strong>Nuevos Negocios:</strong> <span style="color: var(--color-primary); font-weight: 600;">12</span></div>
+            <div><strong>Reservas:</strong> <span style="color: var(--color-primary); font-weight: 600;">542</span></div>
+            <div><strong>Ingresos:</strong> <span style="color: var(--color-primary); font-weight: 600;">$18,500</span></div>
+          </div>
+        </div>
+
+        <h3>Exportar Reportes</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+          <button class="btn btn-secondary">📊 Usuarios</button>
+          <button class="btn btn-secondary">🏢 Negocios</button>
+          <button class="btn btn-secondary">💰 Ingresos</button>
+          <button class="btn btn-secondary">📅 Reservas</button>
+          <button class="btn btn-secondary">📈 Analytics</button>
+          <button class="btn btn-secondary">📝 Completo</button>
+        </div>
+      </section>
+
+      <!-- AUDITORÍA -->
+      <section id="auditoria" class="section">
+        <div class="section-header">
+          <h1>Bitácora de Auditoría</h1>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background: var(--bg-secondary); border-bottom: 2px solid var(--border-color);">
+              <th style="padding: 12px; text-align: left;">Fecha/Hora</th>
+              <th style="padding: 12px; text-align: left;">Usuario</th>
+              <th style="padding: 12px; text-align: left;">Acción</th>
+              <th style="padding: 12px; text-align: left;">Entidad</th>
+              <th style="padding: 12px; text-align: left;">Detalles</th>
+            </tr>
+          </thead>
+          <tbody id="audit-table">
+            <tr><td colspan="5" style="padding: 20px; text-align: center;">Cargando auditoría...</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <!-- PROFILE MENU -->
+  <div class="profile-menu" id="profile-menu" style="display: none;">
+    <a href="#" class="profile-menu-item">Configuración del Sistema</a>
+    <a href="#" class="profile-menu-item">Logs</a>
+    <hr>
+    <a href="#" class="profile-menu-item logout" id="profile-logout">Cerrar Sesión</a>
+  </div>
+
+  <script src="/utils/auth.js"></script>
+  <script src="/utils/api-client.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>
